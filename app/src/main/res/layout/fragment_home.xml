@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- TextView 1: Personalized Header (Welcome + Date) -->
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome back, Student\nThursday, 23 July 2026"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Required ImageView 1 -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="24dp">
+
+            <ImageView
+                android:id="@+id/imgCampus"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/zetech_home"
+                android:scaleType="centerCrop"
+                android:contentDescription="Zetech Campus"/>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- TextView 2: University Branding (Name + Motto + Mission) -->
+        <TextView
+            android:id="@+id/tvBranding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ZETECH UNIVERSITY\nInventing the future\nEmpowering students through innovation, knowledge, and technology."
+            android:textAlignment="center"
+            android:textColor="@color/zetech_blue"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:lineSpacingExtra="4dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

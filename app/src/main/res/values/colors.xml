@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zetech Inspired Brand Colors -->
+    <color name="zetech_blue">#0057B8</color>
+    <color name="zetech_dark_blue">#003B73</color>
+    <color name="light_blue">#EAF4FF</color>
+
+    <!-- Neutral Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F8FAFD</color>
+    <color name="text_dark">#1A1A1A</color>
+    <color name="gray">#757575</color>
+
+    <!-- Legacy compatibility (optional, but good to keep if used elsewhere) -->
+    <color name="primary">@color/zetech_blue</color>
+    <color name="secondary">@color/zetech_dark_blue</color>
+    <color name="accent">#FBC02D</color>
+    <color name="textDark">@color/text_dark</color>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme. -->
+    <style name="Theme.CampusHub" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Zetech Brand Colors -->
+        <item name="colorPrimary">@color/zetech_blue</item>
+        <item name="colorSecondary">@color/zetech_dark_blue</item>
+        <item name="colorTertiary">@color/light_blue</item>
+
+        <!-- System Bar Colors -->
+        <item name="android:statusBarColor">@color/zetech_dark_blue</item>
+        <item name="android:navigationBarColor">@color/zetech_blue</item>
+
+        <!-- Background -->
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>
