@@ -26,6 +26,11 @@
             android:theme="@style/Theme.CampusHub" />
 
         <activity
+            android:name=".SignUpActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CampusHub" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="false"
             android:theme="@style/Theme.CampusHub" />

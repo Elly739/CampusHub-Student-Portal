@@ -7,12 +7,14 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/topAppBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
         android:background="@color/zetech_blue"
         app:titleTextColor="@color/white"
-        app:titleCentered="true"
+        app:subtitleTextColor="@color/light_blue"
+        app:titleCentered="false"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="CampusHub" />
+        app:title="CampusHub"
+        app:subtitle="Student Portal" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"
@@ -33,5 +35,17 @@
         app:itemTextColor="@color/zetech_blue"
         app:layout_constraintBottom_toBottomOf="parent"
         app:menu="@menu/bottom_nav_menu" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_add"
+        app:tint="@color/white"
+        app:backgroundTint="@color/zetech_blue"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Quick Action" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,9 +5,8 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/background"
-    android:padding="24dp">
+    android:padding="16dp">
 
-    <!-- Required TextView -->
     <TextView
         android:id="@+id/tvCoursesTitle"
         android:layout_width="match_parent"
@@ -17,13 +16,14 @@
         android:textStyle="bold"
         android:textColor="@color/zetech_blue"
         android:gravity="center"
-        android:layout_marginBottom="20dp"/>
+        android:layout_marginBottom="16dp"/>
 
-    <!-- Required RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/courseRecyclerView"
+        android:id="@+id/recyclerCourses"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:paddingTop="8dp"
+        android:clipToPadding="false"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
 </LinearLayout>

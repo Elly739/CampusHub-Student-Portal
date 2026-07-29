@@ -26,4 +26,28 @@
         android:name="com.example.campushub.ui.courses.CoursesFragment"
         android:label="Courses" />
 
+    <fragment
+        android:id="@+id/courseDetailsFragment"
+        android:name="com.example.campushub.ui.coursedetails.CourseDetailsFragment"
+        android:label="Course Details">
+
+        <argument
+            android:name="courseTitle"
+            app:argType="string" />
+
+        <argument
+            android:name="department"
+            app:argType="string" />
+
+        <argument
+            android:name="description"
+            app:argType="string" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.campushub.ui.profile.ProfileFragment"
+        android:label="Student Profile" />
+
 </navigation>

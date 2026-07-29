@@ -1,48 +1,54 @@
-# CampusHub Professional Polish Plan (Phases 10-13)
+# CampusHub v3: Real Firebase Authentication Flow
 
-This plan focuses on elevating the app's professional feel through improved UI components, interactive dialogs, branding, and a dedicated launch experience.
+This plan transforms CampusHub into a secure application with real user accounts using Firebase Authentication.
 
 ## Proposed Changes
 
-### 🍱 Phase 10: Professional Course Cards
+### 🔐 Phase 1: Login Refactoring
 
-#### [MODIFY] [item_course.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/res/layout/item_course.xml)
-- Redesign course items to use a horizontal layout with a dedicated `ImageView` for icons.
-- Apply Zetech Blue stroke and rounded corners (16dp) to the `MaterialCardView`.
+#### [MODIFY] [activity_login.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/res/layout/activity_login.xml)
+- **Remove**: `textfieldName` (EditText).
+- **Update**: Adjust spacing for a cleaner look.
+- **New**: Add a "Don't have an account? Create Account" `TextView` for navigation.
 
-#### [MODIFY] [CourseAdapter.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/adapter/CourseAdapter.kt)
-- Update data binding to match the new `item_course.xml` layout.
-- Remove `tvDepartment` binding if it's removed from the layout, or adapt it to a new ID.
+#### [MODIFY] [LoginActivity.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/LoginActivity.kt)
+- **Login Logic**: Replace hardcoded navigation with `auth.signInWithEmailAndPassword`.
+- **Error Handling**: Add clear Toast messages for login failures (e.g., "Invalid credentials").
+- **Navigation**: Link the "Create Account" text to the new `SignUpActivity`.
 
-### 📝 Phase 11: Professional Registration Feedback
+### 👤 Phase 2: Sign-Up Module
 
-#### [MODIFY] [RegisterFragment.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/ui/register/RegisterFragment.kt)
-- Replace the success `Toast` with a `MaterialAlertDialogBuilder` for a more polished user experience.
+#### [NEW] [activity_signup.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/res/layout/activity_signup.xml)
+- Design a registration screen containing:
+    - **ImageView** (Logo)
+    - **Full Name** (EditText)
+    - **Email Address** (EditText)
+    - **Password** (EditText)
+    - **Confirm Password** (EditText)
+    - **Register Button** (Button)
+    - **Login Link** (TextView)
 
-### 🎨 Phase 12: App Icon & Branding
+#### [NEW] [SignUpActivity.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/SignUpActivity.kt)
+- Implement `createUserWithEmailAndPassword`.
+- **Profile Update**: Use `UserProfileChangeRequest` to save the student's name in Firebase on account creation.
+- On success, navigate directly to `MainActivity`.
 
-#### [MODIFY] [AndroidManifest.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/AndroidManifest.xml)
-- Update the application's `icon` and `roundIcon` to use a Zetech-branded resource.
+### 🚀 Phase 3: Session Management & Identity
 
-### 🚀 Phase 13: Splash Screen
+#### [MODIFY] [SplashActivity.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/SplashActivity.kt)
+- **Auto-Login**: After the 2-second delay, check `FirebaseAuth.getInstance().currentUser`.
+- If a user exists, skip login and go to `MainActivity`.
 
-#### [NEW] [SplashActivity.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/SplashActivity.kt)
-- Create a new activity that displays the Zetech logo on a blue background.
-- Implement a delay (e.g., 2 seconds) before navigating to `LoginActivity`.
-
-#### [NEW] [activity_splash.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/res/layout/activity_splash.xml)
-- Design the splash screen layout with the logo and app title.
-
-#### [MODIFY] [AndroidManifest.xml](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/AndroidManifest.xml)
-- Register `SplashActivity` and set it as the new launcher activity.
+#### [MODIFY] [ProfileFragment.kt](file:///C:/Users/Okatho/AndroidStudioProjects/CampusHub/app/src/main/java/com/example/campushub/ui/profile/ProfileFragment.kt)
+- **Real Identity**: Retrieve the student's name (`currentUser.displayName`) and email directly from Firebase instead of using the `companion object`.
 
 ## Verification Plan
 
 ### Automated Tests
-- Run `gradlew build` to ensure all new resources and activities are correctly configured.
+- Run `gradlew build` to verify all new Activity and XML references.
 
 ### Manual Verification
-1.  **Splash Screen**: Verify that the app starts with the Splash screen and automatically moves to Login.
-2.  **Course List**: Check the new horizontal card design in the Courses tab.
-3.  **Registration Dialog**: Register a student and verify the Material Alert Dialog appears.
-4.  **App Icon**: Confirm the new icon is visible on the device's home screen.
+1. **Creation**: Sign up with a new email/password and confirm the "Welcome" greeting shows your name.
+2. **Persistence**: Force close the app and reopen; verify it lands directly on the Dashboard (Splash -> Dashboard).
+3. **Logout**: Log out from the Profile screen and verify you are returned to the Login screen.
+4. **Security**: Try logging in with a fake email and verify the error message.

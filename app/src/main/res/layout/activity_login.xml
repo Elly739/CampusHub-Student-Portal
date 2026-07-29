@@ -16,17 +16,16 @@
         android:contentDescription="Zetech Logo"
         android:layout_marginBottom="24dp"/>
 
-    <!-- Required EditText 1 -->
-    <EditText
-        android:id="@+id/textfieldName"
-        android:layout_width="match_parent"
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:hint="Student Name"
-        android:inputType="textPersonName"
-        android:padding="14dp"
-        android:backgroundTint="@color/zetech_blue"/>
+        android:text="Welcome Back 👋"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/zetech_blue"
+        android:layout_marginBottom="32dp"/>
 
-    <!-- Required EditText 2 -->
+    <!-- Required EditText 1 (Email) -->
     <EditText
         android:id="@+id/textfieldEmail"
         android:layout_width="match_parent"
@@ -34,10 +33,9 @@
         android:hint="Student Email"
         android:inputType="textEmailAddress"
         android:padding="14dp"
-        android:layout_marginTop="12dp"
         android:backgroundTint="@color/zetech_blue"/>
 
-    <!-- Required EditText 3 -->
+    <!-- Required EditText 2 (Password) -->
     <EditText
         android:id="@+id/textfieldPassword"
         android:layout_width="match_parent"
@@ -52,27 +50,27 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:layout_marginTop="24dp">
 
-        <!-- Required Button -->
+        <!-- Required Button (Login) -->
         <Button
             android:id="@+id/btnSubmit"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Login"
             android:textColor="@color/white"
             android:background="@drawable/button_primary"/>
 
-        <!-- Required Button -->
-        <Button
-            android:id="@+id/btnCancel"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+        <TextView
+            android:id="@+id/tvCreateAccount"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cancel"
-            android:layout_marginStart="16dp"/>
+            android:text="Don't have an account? Create Account"
+            android:textColor="@color/zetech_blue"
+            android:layout_gravity="center"
+            android:layout_marginTop="24dp"
+            android:textStyle="bold"/>
 
     </LinearLayout>
 

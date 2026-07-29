@@ -1,16 +1,14 @@
-# Professional Polish Task List (Phases 10-13)
+# Firebase Authentication Flow Task List
 
-- [x] **Phase 10: Professional Course Cards**
-    - [x] Redesign `item_course.xml` (Horizontal layout, Zetech Blue stroke)
-    - [x] Update `CourseAdapter.kt` for new layout
-- [x] **Phase 11: Professional Registration Feedback**
-    - [x] Update `RegisterFragment.kt` with `MaterialAlertDialogBuilder`
-- [x] **Phase 12: App Icon & Branding**
-    - [x] Set `zetech_logo` as the app icon in `AndroidManifest.xml`
-- [x] **Phase 13: Splash Screen**
-    - [x] Create `activity_splash.xml`
-    - [x] Create `SplashActivity.kt` (Timer + Navigation)
-    - [x] Update `AndroidManifest.xml` (Launch sequence)
-- [x] **Verification**
-    - [x] Final Build & Deploy
-    - [x] Manual test of all new flows
+- [x] **Phase 1: Login Refactoring**
+    - [x] Update `activity_login.xml` (Remove name field, add Sign Up link)
+    - [x] Update `LoginActivity.kt` (Implement Firebase login logic)
+- [x] **Phase 2: Sign-Up Module**
+    - [x] Create `activity_signup.xml`
+    - [x] Create `SignUpActivity.kt` (Implement registration + profile name update)
+- [x] **Phase 3: Session Management & Identity**
+    - [x] Update `SplashActivity.kt` (Auto-login logic)
+    - [x] Update `ProfileFragment.kt` (Use Firebase user info)
+- [/] **Verification**
+    - [/] Build and Deploy
+    - [ ] Verify full Auth flow (Sign up -> Auto-login -> Logout)

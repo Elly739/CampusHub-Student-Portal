@@ -7,13 +7,18 @@
         android:icon="@drawable/ic_home"/>
 
     <item
+        android:id="@+id/coursesFragment"
+        android:title="Courses"
+        android:icon="@drawable/ic_school"/>
+
+    <item
         android:id="@+id/registerFragment"
         android:title="Register"
         android:icon="@drawable/ic_person_add"/>
 
     <item
-        android:id="@+id/coursesFragment"
-        android:title="Courses"
-        android:icon="@drawable/ic_school"/>
+        android:id="@+id/profileFragment"
+        android:title="Profile"
+        android:icon="@drawable/ic_person"/>
 
 </menu>

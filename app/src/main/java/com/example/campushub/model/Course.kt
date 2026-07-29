@@ -1,7 +1,8 @@
 package com.example.campushub.model
 
 data class Course(
-    val name: String,
+    val title: String,
     val department: String,
-    val iconResId: Int
+    val description: String,
+    val icon: Int
 )

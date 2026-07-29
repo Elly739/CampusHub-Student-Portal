@@ -48,6 +48,11 @@ class MainActivity : AppCompatActivity() {
             setOf(R.id.homeFragment, R.id.registerFragment, R.id.coursesFragment)
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
+
+        // Setup FAB
+        binding.fabAction.setOnClickListener {
+            Toast.makeText(this, "Quick Registration coming soon!", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
